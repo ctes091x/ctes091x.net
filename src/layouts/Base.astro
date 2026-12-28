@@ -5,7 +5,7 @@ import HeadSEO from "../components/HeadSEO.astro"
 
 import "../styles/global.css"
 
-const { type, title, ogImage } = Astro.props;
+const { type, title, description, ogImage } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -14,7 +14,7 @@ const { type, title, ogImage } = Astro.props;
     <meta charset="UTF-8">
     <title>{title} - 綿糸てせ{(type=="blog" ? "のブログ" : "")}</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <HeadSEO type={type} title={title} ogImage={ogImage} />
+    <HeadSEO type={type} title={title} description={description} ogImage={ogImage} />
   </head>
   <body class="flex min-h-dvh flex-col bg-ctp-base text-ctp-text antialiased">
     <Header />

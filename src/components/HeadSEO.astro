@@ -1,10 +1,13 @@
 ---
 const { type, title, ogImage } = Astro.props;
+// 記事の description が空文字のときも既定の文にする
+const description = Astro.props.description || "ctes091x's website";
 ---
 
-<meta name="description" content="ctes091x's website">
+<meta name="description" content={description} />
 <meta property="og:site_name" content={ type=="blog" ? "綿糸てせのブログ" : "綿糸てせ"}>
 <meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
 <meta property="og:image" content={ ogImage ? ogImage : "https://github.com/ctes091x.png"} />
 <meta name="twitter:card" content={ type=="blog" ? "summary_large_image" : "summary"} />
 <meta name="twitter:title" content={title} />

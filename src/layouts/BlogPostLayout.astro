@@ -6,7 +6,7 @@ import Prose from "../components/Prose.astro";
 const { frontmatter } = Astro.props;
 ---
 
-<Base title={frontmatter.title} type="blog" ogImage={frontmatter.ogImage} >
+<Base title={frontmatter.title} description={frontmatter.description} type="blog" ogImage={frontmatter.ogImage} >
   <article>
     <BlogHeader
       title={frontmatter.title}

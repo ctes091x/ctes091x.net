@@ -4,9 +4,11 @@ import { formatDate } from "../lib/posts";
 
 interface Props {
   posts: CollectionEntry<"blog">[];
+  /** description のある記事はタイトルの下に表示する */
+  showDescription?: boolean;
 }
 
-const { posts } = Astro.props;
+const { posts, showDescription = false } = Astro.props;
 ---
 
 <ul class="divide-y divide-ctp-surface0">
@@ -15,13 +17,18 @@ const { posts } = Astro.props;
       <time datetime={data.pubDate.toISOString()} class="shrink-0 text-sm text-ctp-subtext0 tabular-nums">
         {formatDate(data.pubDate)}
       </time>
-      {/* 約物の詰めと文節での改行は global.css の見出しと同じ */}
-      <a
-        href={`/blog/${id}/`}
-        class="underline decoration-accent/50 underline-offset-4 transition-colors [font-feature-settings:'palt'] [word-break:auto-phrase] hover:decoration-accent"
-      >
-        {data.title}
-      </a>
+      <div class="min-w-0">
+        {/* 約物の詰めと文節での改行は global.css の見出しと同じ */}
+        <a
+          href={`/blog/${id}/`}
+          class="underline decoration-accent/50 underline-offset-4 transition-colors [font-feature-settings:'palt'] [word-break:auto-phrase] hover:decoration-accent"
+        >
+          {data.title}
+        </a>
+        {showDescription && data.description && (
+          <p class="mt-1 text-sm leading-relaxed text-ctp-subtext0">{data.description}</p>
+        )}
+      </div>
     </li>
   ))}
 </ul>
