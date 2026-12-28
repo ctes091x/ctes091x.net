@@ -1,0 +1,74 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<nav aria-label="目次" data-toc>
+  <ul class="text-sm leading-snug text-ctp-subtext0">
+    {headings.map(({ depth, slug, text }) => (
+      <li>
+        <a
+          href={`#${slug}`}
+          class:list={[
+            "block py-1 wrap-anywhere transition-colors hover:text-ctp-text hover:underline hover:underline-offset-4",
+            "aria-[current]:text-accent",
+            depth > 2 && "pl-4",
+          ]}
+        >{text}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  // 読んでいる位置の見出しに aria-current を付ける。見た目は上の aria-[current]: で変える
+  const items = [...document.querySelectorAll<HTMLAnchorElement>("aside [data-toc] a")].flatMap(link => {
+    const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    return heading ? [{ link, heading }] : [];
+  });
+
+  if (items.length > 0) {
+    /** 見出しの上端がここ (px) より上に来たら、その節を読んでいるとみなす。リンクで飛んだときの着地点 (scroll-mt-6 = 24px) の少し下 */
+    const THRESHOLD = 32;
+    const scroller = items[0].link.closest("[data-toc]")!.parentElement!;
+    let current: HTMLAnchorElement | undefined;
+    let frame = 0;
+
+    // 末尾の短い節は上端まで届かない。最下部では、リンクで飛んだ見出しが見えていればそれを、なければ最後の見出しを選ぶ
+    const findAtBottom = () =>
+      items.find(({ link, heading }) => link.hash === location.hash && heading.getBoundingClientRect().top >= 0) ?? items.at(-1);
+
+    const update = () => {
+      frame = 0;
+      const atBottom = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      const next = (atBottom
+        ? findAtBottom()
+        : items.findLast(({ heading }) => heading.getBoundingClientRect().top <= THRESHOLD))?.link;
+      if (next === current) return;
+
+      current?.removeAttribute("aria-current");
+      next?.setAttribute("aria-current", "location");
+      current = next;
+
+      // 目次自体がスクロールするとき、現在位置を見える範囲に保つ
+      if (next && scroller.scrollHeight > scroller.clientHeight) {
+        const offset = next.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+        scroller.scrollTop += offset - scroller.clientHeight / 2;
+      }
+    };
+    const schedule = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+
+    addEventListener("scroll", schedule, { passive: true });
+    // 最下部にいるまま別の見出しへ飛ぶと scroll が起きない
+    addEventListener("hashchange", schedule);
+    // 画像や埋め込みの読み込みで見出しの位置がずれたときも追従する
+    new ResizeObserver(schedule).observe(document.body);
+  }
+</script>

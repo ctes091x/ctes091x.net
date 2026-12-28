@@ -15,13 +15,13 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 
 // Markdown をレンダリングする
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 
 // 指定がなければ [...slug]/og.png.ts が生成した画像を使う
 const ogImage = post.data.ogImage || new URL(`/blog/${post.id}/og.png`, Astro.site).href;
 ---
 
-<BlogPostLayout frontmatter={{
+<BlogPostLayout headings={headings} frontmatter={{
   title: post.data.title,
   description: post.data.description,
   tags: post.data.tags,

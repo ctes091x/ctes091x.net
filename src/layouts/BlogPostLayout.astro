@@ -2,12 +2,17 @@
 import Base from "./Base.astro";
 import BlogHeader from "../components/BlogHeader.astro";
 import Prose from "../components/Prose.astro";
+import Toc from "../components/Toc.astro";
 
-const { frontmatter } = Astro.props;
+const { frontmatter, headings = [] } = Astro.props;
+
+// 目次に載せるのは h2 と h3 だけ。見出しが1つ以下なら目次を出さない
+const tocHeadings = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const showToc = tocHeadings.length > 1;
 ---
 
 <Base title={frontmatter.title} description={frontmatter.description} type="blog" ogImage={frontmatter.ogImage} >
-  <article>
+  <article class="relative">
     <BlogHeader
       title={frontmatter.title}
       pubDate={frontmatter.pubDate}
@@ -15,6 +20,24 @@ const { frontmatter } = Astro.props;
       tags={frontmatter.tags}
       sourcePath={frontmatter.sourcePath}
     />
+    {showToc && (
+      <Fragment>
+        {/* 本文の横に余白がない画面幅では、記事の冒頭に折りたたんで置く */}
+        <details class="mb-10 rounded-lg border border-ctp-surface0 px-4 py-3 xl:hidden">
+          <summary class="cursor-pointer text-sm font-bold">目次</summary>
+          <div class="mt-3">
+            <Toc headings={tocHeadings} />
+          </div>
+        </details>
+        {/* 本文の幅と位置を変えないよう、右の余白に絶対配置する */}
+        <aside class="absolute inset-y-0 left-full ml-8 hidden w-52 xl:block 2xl:w-64">
+          <div class="sticky top-8 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+            <p class="mb-3 text-sm font-bold">目次</p>
+            <Toc headings={tocHeadings} />
+          </div>
+        </aside>
+      </Fragment>
+    )}
     <Prose>
       <slot />
     </Prose>
