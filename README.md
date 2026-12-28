@@ -13,6 +13,8 @@ npm run dev
 npm run dev -- --host
 ```
 
+## OGP images
+Posts without `ogImage` in their frontmatter get one generated from the title at build time (`/blog/<slug>/og.png`, see [src/lib/og-image.ts](./src/lib/og-image.ts)).
 
 ## License
 All articles on my website are licensed under [CC BY-SA](./LICENSE-CC-BY-SA), and source code is licensed under [MIT License](./LICENSE-MIT)
