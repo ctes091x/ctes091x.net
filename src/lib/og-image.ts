@@ -1,4 +1,5 @@
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
+import { parse } from "node:path";
 import { loadDefaultJapaneseParser } from "budoux";
 import satori, { type Font } from "satori";
 import sharp from "sharp";
@@ -7,6 +8,13 @@ const WIDTH = 1200;
 const HEIGHT = 630;
 const PADDING = 72;
 const FONT_WEIGHT = 400;
+
+/** 枠の画像 (1200×630、枠以外は透過) を置く場所。拡張子を除いたファイル名で選ぶ */
+const FRAME_DIR = "src/assets/og";
+
+// 背景画像の上でも黒い文字が読めるように、ぼかして白を重ねる
+const BACKGROUND_BLUR = 8;
+const BACKGROUND_VEIL = 0.7;
 
 // 背景は Catppuccin Latte の base。閲覧者の配色設定は知りようがないのでライトに固定する。
 // 文字は縮小表示でも読みやすいように黒にする
@@ -73,8 +81,32 @@ function titleFontSize(title: string) {
 type Style = Record<string, string | number>;
 const box = (style: Style, children: unknown) => ({ type: "div", props: { style: { display: "flex", ...style }, children } });
 
-/** 記事タイトルから OGP 画像 (PNG) を作る */
-export async function renderOgImage(title: string) {
+async function readFrame(name: string) {
+  const files = await readdir(FRAME_DIR);
+  const file = files.find(file => parse(file).name === name);
+  if (!file) {
+    throw new Error(`ogFrame "${name}" がありません。${FRAME_DIR} にあるもの: ${files.map(file => parse(file).name).join(", ")}`);
+  }
+  return readFile(`${FRAME_DIR}/${file}`);
+}
+
+function renderBase(background?: string) {
+  if (!background) {
+    return sharp({ create: { width: WIDTH, height: HEIGHT, channels: 3, background: colors.base } });
+  }
+  return sharp(background).autoOrient().resize(WIDTH, HEIGHT, { fit: "cover" }).flatten({ background: "#ffffff" }).blur(BACKGROUND_BLUR);
+}
+
+interface OgImageOptions {
+  title: string;
+  /** 枠の名前 */
+  frame?: string;
+  /** 背景画像のパス (プロジェクトルート基準) */
+  background?: string;
+}
+
+/** 記事タイトルから OGP 画像 (PNG) を作る。下から背景、枠、文字の順に重ねる */
+export async function renderOgImage({ title, frame, background }: OgImageOptions) {
   const fontSize = titleFontSize(title);
   const card = box(
     {
@@ -86,7 +118,6 @@ export async function renderOgImage(title: string) {
       justifyContent: "center",
       gap: 56,
       padding: `0 ${PADDING}px`,
-      backgroundColor: colors.base,
       color: colors.text,
       fontFamily: "Noto Sans Latin, Noto Sans JP",
     },
@@ -120,5 +151,12 @@ export async function renderOgImage(title: string) {
     },
   });
 
-  return sharp(Buffer.from(svg)).png({ palette: true }).toBuffer();
+  const veil = { r: 255, g: 255, b: 255, alpha: BACKGROUND_VEIL };
+  const layers = [
+    ...(background ? [{ input: { create: { width: WIDTH, height: HEIGHT, channels: 4 as const, background: veil } } }] : []),
+    ...(frame ? [{ input: await readFrame(frame) }] : []),
+    { input: Buffer.from(svg) },
+  ];
+  // 背景画像があるときは、減色すると階調に縞が出るのでフルカラーのまま出力する
+  return renderBase(background).composite(layers).png({ palette: !background }).toBuffer();
 }
