@@ -1,5 +1,6 @@
 ---
 title: 'Claudeに頼んで割れた画面の正常な領域にウィンドウが収まるようにしてもらった'
+description: 'Claude Opus 5.5はAGIです'
 author: '綿糸てせ (@ctes091x), Co-Authored by Claude Opus 5.5 (@claude)'
 pubDate: 2026-10-27
 ogImage: 'https://ctes091x.net/og/broken-display-workaround.png'
