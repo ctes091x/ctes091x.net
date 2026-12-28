@@ -2,7 +2,8 @@
 import Base from "../layouts/Base.astro";
 import Section from "../components/Section.astro";
 import ReciprocalLinks from "../components/ReciprocalLinks.astro";
-import { getPublishedPosts, formatDate } from "../lib/posts";
+import PostList from "../components/PostList.astro";
+import { getPublishedPosts } from "../lib/posts";
 
 const recentPosts = (await getPublishedPosts()).slice(0, 5);
 
@@ -47,16 +48,7 @@ const linkClass = "underline decoration-accent/50 underline-offset-4 transition-
     </Section>
 
     <Section title="Recent Posts">
-      <ul class="divide-y divide-ctp-surface0">
-        {recentPosts.map(post => (
-          <li class="flex flex-col gap-x-4 py-2.5 sm:flex-row sm:items-baseline">
-            <time datetime={post.data.pubDate.toISOString()} class="shrink-0 text-sm text-ctp-subtext0 tabular-nums">
-              {formatDate(post.data.pubDate)}
-            </time>
-            <a href={`/blog/${post.id}/`} class={linkClass}>{post.data.title}</a>
-          </li>
-        ))}
-      </ul>
+      <PostList posts={recentPosts} />
       <p class="mt-4">
         <a href="/blog/" class="text-sm font-medium text-ctp-subtext0 transition-colors hover:text-ctp-text">すべての記事 →</a>
       </p>
