@@ -13,7 +13,7 @@ const postsByYear = Map.groupBy(await getPublishedPosts(), post => formatDate(po
   <div class="space-y-10">
     {[...postsByYear].map(([year, posts]) => (
       <Section title={year}>
-        <PostList posts={posts} omitYear />
+        <PostList posts={posts} />
       </Section>
     ))}
   </div>
