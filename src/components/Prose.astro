@@ -4,11 +4,15 @@
 
 <div
   class:list={[
-    "prose prose-catppuccin max-w-none md:prose-lg",
+    "prose prose-catppuccin max-w-none",
     // 見出し
     "prose-headings:font-bold prose-headings:scroll-mt-6",
-    "prose-h2:border-l-4 prose-h2:border-accent prose-h2:pl-3 prose-h2:text-[1.4em]",
+    "prose-h2:mt-9 prose-h2:border-l-4 prose-h2:border-accent prose-h2:pl-3 prose-h2:text-[1.4em]",
     "prose-h3:text-[1.15em]",
+    // prose-h2:mt-9 が typography 既定の「先頭要素は上余白なし」を上書きするため戻す
+    "[&>:first-child]:mt-0",
+    // 箇条書き: 項目間を詰める
+    "prose-li:my-1",
     // リンク
     "prose-a:font-normal prose-a:decoration-accent/50 prose-a:underline-offset-4 prose-a:transition-colors hover:prose-a:decoration-accent",
     // インラインコード (typography 既定のバッククォートを消してピル状に)
@@ -20,7 +24,7 @@
     "prose-blockquote:font-normal prose-blockquote:not-italic",
     "[&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none",
     // 画像: 縦長のスクリーンショットが画面を占領しないよう高さを抑えて中央寄せ
-    "prose-img:mx-auto prose-img:max-h-160 prose-img:w-auto prose-img:rounded-lg",
+    "prose-img:mx-auto prose-img:max-h-120 prose-img:w-auto prose-img:rounded-lg",
     // 表: 狭い画面では横スクロール。セル内のコードは途中で折り返さない
     "max-md:prose-table:block max-md:prose-table:overflow-x-auto max-md:prose-td:min-w-40",
     "[&_td_code]:whitespace-nowrap",
