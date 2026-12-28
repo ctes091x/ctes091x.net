@@ -1,5 +1,7 @@
 ---
 title: 'MMAを技術書典21にサークル参加させました'
+description: '事前準備のことばかり書いているので参加記という感じではない'
+tags: ['MMA Advent Calendar 2026', 'MMA', '即売会']
 author: '綿糸てせ (@ctes091x)'
 pubDate: 2026-12-28
 ogImage: 'https://ctes091x.net/og/tbf21.png'
