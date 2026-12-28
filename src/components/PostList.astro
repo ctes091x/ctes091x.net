@@ -1,14 +1,15 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import TagList from "./TagList.astro";
 import { formatDate } from "../lib/posts";
 
 interface Props {
   posts: CollectionEntry<"blog">[];
-  /** description のある記事はタイトルの下に表示する */
-  showDescription?: boolean;
+  /** タイトルの下に description とタグも表示する */
+  detailed?: boolean;
 }
 
-const { posts, showDescription = false } = Astro.props;
+const { posts, detailed = false } = Astro.props;
 ---
 
 <ul class="divide-y divide-ctp-surface0">
@@ -25,9 +26,10 @@ const { posts, showDescription = false } = Astro.props;
         >
           {data.title}
         </a>
-        {showDescription && data.description && (
+        {detailed && data.description && (
           <p class="mt-1 text-sm leading-relaxed text-ctp-subtext0">{data.description}</p>
         )}
+        {detailed && <TagList tags={data.tags} class="mt-1" />}
       </div>
     </li>
   ))}

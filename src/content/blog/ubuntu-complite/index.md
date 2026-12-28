@@ -1,6 +1,7 @@
 ---
 title: 'PCにUbuntuを入れて快適にコンリテをやろう'
 description: '電通大生はLinuxで生活した方がQoLが上がります'
+tags: ['UEC25 Advent Calendar 2025', '電通大', 'Linux']
 author: '綿糸てせ (@ctes091x)'
 pubDate: 2025-12-02
 modDate: 2025-12-03

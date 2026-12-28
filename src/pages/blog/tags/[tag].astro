@@ -1,0 +1,24 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PostList from "../../../components/PostList.astro";
+import { getPublishedPosts } from "../../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const tags = new Set(posts.flatMap(post => post.data.tags));
+  return [...tags].map(tag => ({
+    params: { tag },
+    props: { tag, posts: posts.filter(post => post.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<Base title={`#${tag}`}>
+  <h1 class="mb-4 text-2xl font-bold tracking-tight">#{tag}</h1>
+  <PostList posts={posts} detailed />
+  <p class="mt-6">
+    <a href="/blog/" class="text-sm font-medium text-ctp-subtext0 transition-colors hover:text-ctp-text">← すべての記事</a>
+  </p>
+</Base>

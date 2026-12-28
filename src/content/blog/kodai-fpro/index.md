@@ -1,6 +1,7 @@
 ---
 title: '電通大の基礎プログラミングの単位を高校生のうちに取ろう'
 description: '必修科目の単位を先取りすると大学生活がちょっとだけ楽になります'
+tags: ['UEC25 Advent Calendar 2025', '電通大']
 author: '綿糸てせ (@ctes091x)'
 pubDate: 2025-12-16
 modDate: 2025-12-16

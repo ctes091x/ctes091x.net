@@ -1,0 +1,18 @@
+---
+interface Props {
+  tags: string[];
+  class?: string;
+}
+
+const { tags, class: className } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul aria-label="タグ" class:list={["flex flex-wrap gap-x-3 gap-y-1 text-sm text-ctp-subtext0", className]}>
+    {tags.map(tag => (
+      <li>
+        <a href={`/blog/tags/${encodeURIComponent(tag)}/`} class="transition-colors hover:text-ctp-text hover:underline hover:underline-offset-4">#{tag}</a>
+      </li>
+    ))}
+  </ul>
+)}

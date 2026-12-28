@@ -1,6 +1,7 @@
 ---
 title: 'グレートファイアウォールを自宅に建てよう'
 description: 'OpenGFWを部内のサンドボックスVMに入れてみた'
+tags: []
 author: '綿糸てせ (@ctes091x)'
 pubDate: 2025-12-08
 ogImage: "https://ctes091x.net/og/opengfw.png"
