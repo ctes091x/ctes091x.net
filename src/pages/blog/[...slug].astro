@@ -20,6 +20,8 @@ const { Content } = await render(post);
 
 <BlogPostLayout frontmatter={{
   title: post.data.title,
+  description: post.data.description,
+  tags: post.data.tags,
   pubDate: post.data.pubDate,
   modDate: post.data.modDate || undefined,
   ogImage: post.data.ogImage || undefined,

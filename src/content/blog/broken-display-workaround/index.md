@@ -1,5 +1,7 @@
 ---
 title: 'Claudeに頼んで割れた画面の正常な領域にウィンドウが収まるようにしてもらった'
+description: 'Claude Opus 5.5はAGIです'
+tags: ['Linux', 'niri', 'Claude']
 author: '綿糸てせ (@ctes091x), Co-Authored by Claude Opus 5.5 (@claude)'
 pubDate: 2026-10-27
 ogImage: 'https://ctes091x.net/og/broken-display-workaround.png'
@@ -17,7 +19,7 @@ ogImage: 'https://ctes091x.net/og/broken-display-workaround.png'
 ## はじめに
 ThinkPadの画面が割れました。開いた状態で教室の机から落下させてしまいました。
 
-[以前の記事](/dev-env-2026-02)でも紹介した、AKIBA JUNKSで9000JPYで調達したThinkPad T480sです。右上はまだ普通に見えるのですが、左端と下端は液晶が割れていて、正常に表示を読み取れません。
+[以前の記事](/blog/dev-env-2026-02/)でも紹介した、AKIBA JUNKSで9000JPYで調達したThinkPad T480sです。右上はまだ普通に見えるのですが、左端と下端は液晶が割れていて、正常に表示を読み取れません。
 
 ![割れた画面](./broken-display.jpg)
 
@@ -27,7 +29,7 @@ ThinkPadの画面が割れました。開いた状態で教室の机から落下
 
 
 ## 環境について
-端末はLenovo ThinkPad T480sです。***†Arch Linux†*** をインストールし、1年強の間メイン機として運用していました。ウィンドウマネージャには横方向への無限スクロールが可能なタイル型WMの**niri**、デスクトップシェルにはniriの推奨環境についてきた**Dank Material Shell**を仕様しています。各種設定はテキストファイルに記述されており、いずれも**chezmoi**で管理しGitHubに公開しています。詳細は[【Arch+niri+chezmoi】開発環境現状確認 2026-02](/dev-env-2026-02)をご覧ください。
+端末はLenovo ThinkPad T480sです。***†Arch Linux†*** をインストールし、1年強の間メイン機として運用していました。ウィンドウマネージャには横方向への無限スクロールが可能なタイル型WMの**niri**、デスクトップシェルにはniriの推奨環境についてきた**Dank Material Shell**を仕様しています。各種設定はテキストファイルに記述されており、いずれも**chezmoi**で管理しGitHubに公開しています。詳細は[【Arch+niri+chezmoi】開発環境現状確認 2026-02](/blog/dev-env-2026-02/)をご覧ください。
 
 
 ## Claudeが実行したこと

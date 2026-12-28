@@ -1,16 +1,20 @@
 ---
 import Base from "../../layouts/Base.astro";
-import BlogPostCard from "../../components/BlogPostCard.astro";
-import { getPublishedPosts } from "../../lib/posts";
+import PostList from "../../components/PostList.astro";
+import Section from "../../components/Section.astro";
+import { getPublishedPosts, formatDate } from "../../lib/posts";
 
-const posts = await getPublishedPosts();
+// 記事が新しい順なので、年も新しい順に並ぶ
+const postsByYear = Map.groupBy(await getPublishedPosts(), post => formatDate(post.data.pubDate).slice(0, 4));
 ---
 
 <Base title="ブログ">
-  <h1 class="mb-8 text-3xl font-bold tracking-tight">綿糸てせのブログ</h1>
-  <ul class="grid gap-5 sm:grid-cols-2">
-    {posts.map(post => (
-      <BlogPostCard title={post.data.title} url={`/blog/${post.id}/`} ogImage={post.data.ogImage} pubDate={post.data.pubDate} />
+  <h1 class="mb-8 text-2xl font-bold tracking-tight">綿糸てせのブログ</h1>
+  <div class="space-y-10">
+    {[...postsByYear].map(([year, posts]) => (
+      <Section title={year}>
+        <PostList posts={posts} detailed />
+      </Section>
     ))}
-  </ul>
+  </div>
 </Base>

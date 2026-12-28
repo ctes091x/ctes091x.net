@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from "astro:content";
+import TagList from "./TagList.astro";
+import { formatDate } from "../lib/posts";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+  /** タイトルの下に description とタグも表示する */
+  detailed?: boolean;
+}
+
+const { posts, detailed = false } = Astro.props;
+---
+
+<ul class="divide-y divide-ctp-surface0">
+  {posts.map(({ id, data }) => (
+    <li class="flex flex-col gap-x-4 py-2.5 sm:flex-row sm:items-baseline">
+      <time datetime={data.pubDate.toISOString()} class="shrink-0 text-sm text-ctp-subtext0 tabular-nums">
+        {formatDate(data.pubDate)}
+      </time>
+      <div class="min-w-0">
+        {/* 約物の詰めと文節での改行は global.css の見出しと同じ */}
+        <a
+          href={`/blog/${id}/`}
+          class="underline decoration-accent/50 underline-offset-4 transition-colors [font-feature-settings:'palt'] [word-break:auto-phrase] hover:decoration-accent"
+        >
+          {data.title}
+        </a>
+        {detailed && data.description && (
+          <p class="mt-1 text-sm leading-relaxed text-ctp-subtext0">{data.description}</p>
+        )}
+        {detailed && <TagList tags={data.tags} class="mt-1" />}
+      </div>
+    </li>
+  ))}
+</ul>

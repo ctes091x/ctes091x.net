@@ -1,5 +1,7 @@
 ---
 title: '【Arch+niri+chezmoi】開発環境現状確認 2026-02'
+description: 'Arch Linuxはいいぞ'
+tags: ['Linux', 'niri', 'dotfiles']
 author: '綿糸てせ (@ctes091x)'
 pubDate: 2026-02-25
 modDate: 2026-02-26

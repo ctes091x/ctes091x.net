@@ -1,15 +1,17 @@
 ---
+import TagList from "./TagList.astro";
 import { formatDate } from "../lib/posts";
 
 interface Props {
   title: string;
   pubDate: Date;
   modDate?: Date;
+  tags?: string[];
   /** リポジトリルートからの Markdown ファイルのパス */
   sourcePath?: string;
 }
 
-const { title, pubDate, modDate, sourcePath } = Astro.props;
+const { title, pubDate, modDate, tags = [], sourcePath } = Astro.props;
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 
 const tweetUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(`${title} - 綿糸てせのブログ`)}&url=${encodeURIComponent(pageUrl.href)}`;
@@ -30,4 +32,5 @@ const linkClass = "underline decoration-ctp-overlay0 underline-offset-4 transiti
       {sourceUrl && <a target="_blank" rel="noopener noreferrer" href={sourceUrl} class={linkClass}>GitHubで見る</a>}
     </p>
   </div>
+  <TagList tags={tags} class="mt-2" />
 </header>

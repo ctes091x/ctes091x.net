@@ -1,5 +1,7 @@
 ---
 title: "Androidで学内限定ページを見るときはSSH Dynamic Port-Forwardingを使う【#電通大はAndroidでVPNを使わせろ】"
+description: '大学が提供するカスのVPNに頼らなくても学内限定ページは閲覧できます'
+tags: ['MMAブログリレー', '電通大', 'Android', 'SSH']
 author: '綿糸てせ (@ctes091x)'
 pubDate: 2026-03-15
 ogImage: 'https://ctes091x.net/og/android-ssh-port-forwarding.png'
