@@ -1,0 +1,33 @@
+---
+// アイコンは Simple Icons (CC0) から
+import Bluesky from "../assets/icons/bluesky.svg";
+import GitHub from "../assets/icons/github.svg";
+import Keybase from "../assets/icons/keybase.svg";
+import Qiita from "../assets/icons/qiita.svg";
+import Twitter from "../assets/icons/twitter.svg";
+import Zenn from "../assets/icons/zenn.svg";
+
+const socials = [
+  { label: "Twitter", href: "https://twitter.com/ctes091x", Icon: Twitter },
+  { label: "Bluesky", href: "https://bsky.app/profile/bsky.ctes091x.net", Icon: Bluesky },
+  { label: "GitHub", href: "https://github.com/ctes091x", Icon: GitHub },
+  { label: "Qiita", href: "https://qiita.com/users/ctes091x", Icon: Qiita },
+  { label: "Zenn", href: "https://zenn.dev/ctes091x", Icon: Zenn },
+  { label: "Keybase", href: "https://keybase.io/ctes091x", Icon: Keybase },
+];
+---
+
+<ul class="-mx-2 flex flex-wrap items-center">
+  {socials.map(({ label, href, Icon }) => (
+    <li>
+      <a
+        href={href}
+        aria-label={label}
+        title={label}
+        class="block rounded-md p-2 text-ctp-subtext0 transition-colors hover:bg-ctp-surface0 hover:text-ctp-text"
+      >
+        <Icon width="20" height="20" class="size-5" aria-hidden="true" />
+      </a>
+    </li>
+  ))}
+</ul>

@@ -4,7 +4,7 @@ const pathname = Astro.url.pathname;
 const navItems = [
   { href: "/", label: "Home", current: pathname === "/" },
   { href: "/#about", label: "About", current: false },
-  { href: "/#links", label: "Links", current: false },
+  { href: "/links/", label: "Links", current: pathname.startsWith("/links") },
   { href: "/blog/", label: "Blog", current: pathname.startsWith("/blog") },
 ];
 ---
