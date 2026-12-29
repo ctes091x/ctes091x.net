@@ -3,7 +3,7 @@ interface Props {
   name: string;
   url: string;
   iconId: string;
-  desc: string;
+  desc?: string;
 }
 
 const { name, url, iconId, desc } = Astro.props;
@@ -26,7 +26,7 @@ const { name, url, iconId, desc } = Astro.props;
     />
     <div class="min-w-0">
       <p class="font-medium leading-snug">{name}</p>
-      <p class="mt-0.5 text-xs leading-relaxed text-ctp-subtext0">{desc}</p>
+      {desc && <p class="mt-0.5 text-xs leading-relaxed text-ctp-subtext0">{desc}</p>}
     </div>
   </a>
 </li>
