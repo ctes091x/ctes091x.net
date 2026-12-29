@@ -1,7 +1,13 @@
 ---
-import ReciprocalLinkCard from "./ReciprocalLinkCard.astro";
+interface ReciprocalLink {
+  name: string;
+  url: string;
+  /** unavatar.io のパス */
+  iconId: string;
+  desc?: string;
+}
 
-const links = [
+const links: ReciprocalLink[] = [
   { name: "しおり🔖", url: "https://shiori-02-14.github.io/Homepage/", iconId: "x/shiori_02_14_", desc: "Nexus for Android リリース感謝" },
   { name: "柴犬被り", url: "https://memo.shibadogcap.com/", iconId: "github/shibadogcap", desc: "UEC25あつまれ〜の創設者。徒歩するぞ！！" },
   { name: "トラマト", url: "https://toramutton.me/", iconId: "x/ToraMutton", desc: "ユーモア溢れる超有能記事をいつもありがとう" },
@@ -16,9 +22,32 @@ const links = [
   { name: "Lanips", url: "https://lanips-homepage.vercel.app/", iconId: "x/lanips9872", desc: ":interrobang:" },
   { name: "みり", url: "https://my-pages-3kvr.vercel.app/", iconId: "x/m1ritech", desc: "オーバーライドの映像マジで良かった" },
   { name: "丼猫", url: "https://donneko.net/", iconId: "x/donneko_", desc: "SFのUI、良いですよね" },
-  ] //.sort(() => Math.random() - 0.5);
+];
 ---
 
-<ul class="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-  {links.map(link => <ReciprocalLinkCard {...link} />)}
+<ul class="divide-y divide-ctp-surface0">
+  {links.map(({ name, url, iconId, desc }) => (
+    <li class="flex items-center gap-4 py-3">
+      <img
+        src={`https://unavatar.io/${iconId}`}
+        width="40"
+        height="40"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class="size-10 shrink-0 rounded-full bg-ctp-surface0 object-cover"
+      />
+      <div class="min-w-0">
+        <p class="flex flex-wrap items-baseline gap-x-3">
+          <a
+            href={url}
+            target="_blank"
+            class="underline decoration-accent/50 underline-offset-4 transition-colors hover:decoration-accent"
+          >{name}</a>
+          <span class="text-sm text-ctp-subtext0 wrap-anywhere">{new URL(url).hostname}</span>
+        </p>
+        {desc && <p class="mt-1 text-sm leading-relaxed text-ctp-subtext0">{desc}</p>}
+      </div>
+    </li>
+  ))}
 </ul>
