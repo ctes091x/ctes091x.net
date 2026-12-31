@@ -15,7 +15,7 @@
     "@catppuccin/tailwindcss": "^1.0.0",
     "@fontsource/noto-sans-jp": "^6.0.0",
     "@tailwindcss/typography": "^0.5.20",
-    "@tailwindcss/vite": "^4.3.4",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.20.8",
     "budoux": "^0.11.0",
     "satori": "^0.67.1",
